@@ -106,7 +106,7 @@ Không có authentication, không có form nhập liệu, không có backend.
 
 **Description:** Grid các tính năng cốt lõi của aiteam. Dạng card, mỗi card có icon, tiêu đề, mô tả ngắn.
 
-**Tối thiểu 4 tính năng:**
+**Tối thiểu 5 tính năng:**
 | # | Tính năng | Mô tả |
 |---|---|---|
 | 1 | **Tự động hóa toàn bộ pipeline** | Từ ý tưởng → code → test → deploy, AI làm tất cả |
@@ -117,7 +117,7 @@ Không có authentication, không có form nhập liệu, không có backend.
 
 **Acceptance Criteria:**
 - Grid responsive: 1 cột (mobile), 2 cột (tablet), 3 cột (desktop)
-- Mỗi card có hover effect (scale nhẹ + shadow)
+- Mỗi card có hover effect (scale nhẹ + shadow elevation + border glow)
 - Animation khi scroll vào viewport
 
 ---
@@ -156,14 +156,14 @@ Không có authentication, không có form nhập liệu, không có backend.
 - Vai trò (ví dụ: "AI Engineer", "Product Manager", "DevOps Lead")
 - Hiệu ứng animation khi hover (scale, border glow)
 
+**Avatar placeholder:**
+- Dùng `https://i.pravatar.cc/150?img=N` (với N từ 1–70) cho mock data, hoặc
+- Đặt file tĩnh tại `public/avatars/` (ví dụ: `public/avatars/member1.jpg`)
+
 **Acceptance Criteria:**
 - Responsive: stack dọc trên mobile, hàng ngang trên desktop
 - Avatar placeholder dùng ảnh tĩnh (đường dẫn relative, có thể thay sau)
-- Animation hover mượt
-
-**Design Asset References:**
-- **Avatar placeholders (dev mock):** `https://i.pravatar.cc/150?img=1` (thay `1` bằng số 1–70)
-- **Avatar production:** Đặt file ảnh tại `public/avatars/avatar-1.png`, `public/avatars/avatar-2.png`, `public/avatars/avatar-3.png` (khuyến nghị 150×150px, hình tròn)
+- Animation hover mượt (scale nhẹ + shadow elevation + border glow)
 
 ---
 
@@ -196,16 +196,19 @@ Không có authentication, không có form nhập liệu, không có backend.
 
 | # | Requirement | Target |
 |---|---|---|
-| NFR1 | **Performance** | Lighthouse ≥ 90 desktop, ≥ 75 mobile cho Performance, Accessibility, Best Practices |
+| NFR1 | **Performance** | Lighthouse score ≥ 90 desktop, ≥ 75 mobile cho Performance, Accessibility, Best Practices |
 | NFR2 | **Responsive** | Hoạt động tốt trên mobile (≥375px), tablet (≥768px), desktop (≥1280px) |
 | NFR3 | **SEO** | Meta tags đầy đủ (title, description, OG image) |
 | NFR4 | **Accessibility** | WCAG 2.1 AA: keyboard navigable, semantic HTML, ARIA labels |
 | NFR5 | **Static export** | Toàn bộ trang export static, không phụ thuộc server runtime |
 
-**NFR3 — Design Asset References:**
-- **OG image:** Tạo file `public/og-image.png` kích thước 1200×630px
-- Nội dung: logo aiteam + tagline "AI tự động build phần mềm qua Telegram" trên nền dark navy (#0F172A)
-- Công cụ gợi ý: dùng Figma, Canva hoặc `@vercel/og` (nếu không dùng static export thì bỏ qua)
+### NFR3 — SEO chi tiết
+
+**OG Image:**
+- Tạo file `public/og-image.png` kích thước 1200×630px
+- Nội dung: tên "aiteam" + tagline ngắn + brand colors (dark navy #0F172A, accent-blue #3B82F6)
+- Có thể dùng công cụ như Canva, Figma hoặc @vercel/og để generate
+- Được tham chiếu qua `<meta property="og:image" content="/og-image.png">` trong `<head>`
 
 ---
 
@@ -218,7 +221,13 @@ Không có authentication, không có form nhập liệu, không có backend.
 
 ---
 
-## 7. Design
+## 7. Font Choice
+
+Font chưa quyết định. Dev sẽ propose font cụ thể qua PR riêng (tham khảo: Tailwind default font family, hoặc Google Fonts như Inter, Outfit, Plus Jakarta Sans).
+
+---
+
+## 8. Design
 
 Design: see attached spec
 
@@ -226,11 +235,10 @@ Design: see attached spec
 - **Màu sắc:** `#0F172A` (dark navy - primary), `#3B82F6` (accent-blue), `#8B5CF6` (accent-purple), `#F8FAFC` (background), `#1E293B` (text)
 - **Bố cục:** 1-page scroll, không internal routing
 - **Animation:** Level "Nhiều" — parallax, floating elements, particle background, animated gradient, Framer Motion
-- **Kiểu chữ:** Chưa quyết định font cụ thể. Dev sẽ propose font choice qua PR riêng (tham khảo Tailwind default hoặc Google Fonts).
 
 ---
 
-## 8. Acceptance Criteria (Tổng hợp kiểm thử)
+## 9. Acceptance Criteria (Tổng hợp kiểm thử)
 
 | ID | Test Case | Liên quan |
 |---|---|---|
@@ -238,5 +246,7 @@ Design: see attached spec
 | TC2 | Click CTA button → mở tab mới đến Telegram group | FR2, FR7 |
 | TC3 | Scroll toàn trang — animation kích hoạt đúng section | FR3, FR4, FR5, FR6 |
 | TC4 | `npm run build` → không lỗi, output tại `out/` | FR1 |
-| TC5 | Lighthouse desktop ≥ 90, mobile ≥ 75 cho 4 metrics | NFR1 |
-| TC6 | Hover từng card/section → effect: scale nhẹ + shadow elevation + border glow | FR2, FR4, FR6 |
+| TC5 | Lighthouse desktop ≥ 90, mobile ≥ 75 cho Performance, Accessibility, Best Practices | NFR1 |
+| TC6 | Hover từng card/section → effect: scale nhẹ + shadow elevation + border glow | FR4, FR6 |
+| TC7 | Kiểm tra meta tags: title, description, og:image hiển thị đúng | NFR3 |
+| TC8 | Tab qua các interactive element bằng bàn phím — focus visible, không bị kẹt | NFR4 |
